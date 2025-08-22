@@ -1,4 +1,4 @@
-// Copyright 2023 The Casdoor Authors. All Rights Reserved.
+// Copyright 2023 The Election Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,9 +18,9 @@ import (
 	"testing"
 
 	aliyunoss "github.com/aliyun/aliyun-oss-go-sdk/oss"
-	"github.com/casdoor/oss/aliyun"
-	"github.com/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/silverp/oss/aliyun"
+	"github.com/silverp/oss/tests"
 )
 
 type Config struct {

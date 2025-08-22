@@ -1,4 +1,4 @@
-// Copyright 2023 The Casdoor Authors. All Rights Reserved.
+// Copyright 2023 The Election Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"github.com/casdoor/oss/googlecloud"
+	"github.com/silverp/oss/googlecloud"
 )
 
 func getClient() *googlecloud.Client {
@@ -29,18 +29,18 @@ func getClient() *googlecloud.Client {
   "project_id": "casbin",
   "private_key_id": "xxx",
   "private_key": "-----BEGIN PRIVATE KEY-----\nxxx\n-----END PRIVATE KEY-----\n",
-  "client_email": "casdoor-service-account@casbin.iam.gserviceaccount.com",
+  "client_email": "election-service-account@casbin.iam.gserviceaccount.com",
   "client_id": "10336152244758146xxx",
   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
   "token_uri": "https://oauth2.googleapis.com/token",
   "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/casdoor-service-account%40casbin.iam.gserviceaccount.com",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/election-service-account%40casbin.iam.gserviceaccount.com",
   "universe_domain": "googleapis.com"
 }`
 
 	config := &googlecloud.Config{
 		ServiceAccountJson: serviceAccountJson,
-		Bucket:             "casdoor",
+		Bucket:             "election",
 		Endpoint:           "",
 	}
 

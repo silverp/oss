@@ -1,4 +1,4 @@
-// Copyright 2023 The Casdoor Authors. All Rights Reserved.
+// Copyright 2023 The Election Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,9 +19,9 @@ import (
 	"testing"
 
 	awss3 "github.com/aws/aws-sdk-go/service/s3"
-	"github.com/casdoor/oss/s3"
-	"github.com/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/silverp/oss/s3"
+	"github.com/silverp/oss/tests"
 )
 
 type Config struct {

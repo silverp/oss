@@ -1,4 +1,4 @@
-// Copyright 2024 The Casdoor Authors. All Rights Reserved.
+// Copyright 2024 The Election Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package casdoor
+package election
 
 import (
 	"fmt"
@@ -24,12 +24,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
-	"github.com/casdoor/oss"
+	"github.com/silverp/election-go-sdk/electionsdk"
+	"github.com/silverp/oss"
 )
 
 type Client struct {
-	*casdoorsdk.Client
+	*electionsdk.Client
 	Config       *Config
 	Prefix       string
 	CustomDomain string
@@ -47,9 +47,9 @@ type Config struct {
 }
 
 func New(config *Config) *Client {
-	casdoorClient := casdoorsdk.NewClient(config.Endpoint, config.AccessID, config.AccessKey, config.Certificate, config.OrganizationName, config.ApplicationName)
+	electionClient := electionsdk.NewClient(config.Endpoint, config.AccessID, config.AccessKey, config.Certificate, config.OrganizationName, config.ApplicationName)
 	client := &Client{
-		casdoorClient,
+		electionClient,
 		config,
 		"",
 		"",
@@ -80,7 +80,7 @@ func (client Client) Get(path string) (file *os.File, err error) {
 		}
 	}(readCloser)
 
-	if file, err = os.CreateTemp(os.TempDir(), "casdoor"); err != nil {
+	if file, err = os.CreateTemp(os.TempDir(), "election"); err != nil {
 		defer readCloser.Close()
 		_, err = io.Copy(file, readCloser)
 		file.Seek(0, 0)
@@ -133,7 +133,7 @@ func (client Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err e
 
 	//urlPath = client.transUrl(urlPath)
 
-	fileUrl, name, err := client.UploadResource("casdoor-oss", "", "", client.transUrl(urlPath), buffer)
+	fileUrl, name, err := client.UploadResource("election-oss", "", "", client.transUrl(urlPath), buffer)
 
 	now := time.Now()
 	return &oss.Object{
@@ -149,7 +149,7 @@ func (client Client) Delete(path string) error {
 	if err != nil {
 		return err
 	}
-	_, err = client.DeleteResource(&casdoorsdk.Resource{Application: client.ApplicationName, Provider: client.Config.Provider, Name: name})
+	_, err = client.DeleteResource(&electionsdk.Resource{Application: client.Config.ApplicationName, Provider: client.Config.Provider, Name: name})
 	return err
 }
 
@@ -164,7 +164,7 @@ func (client Client) List(rawPath string) ([]*oss.Object, error) {
 		rawPath = rawPath[1:]
 	}
 
-	resourceList, err := client.GetResources(client.Config.OrganizationName, "casdoor-oss", "provider", client.Config.Provider, "Direct", rawPath)
+	resourceList, err := client.GetResources(client.Config.OrganizationName, "election-oss", "provider", client.Config.Provider, "Direct", rawPath)
 	if err != nil {
 		return nil, err
 	}

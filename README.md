@@ -1,13 +1,13 @@
 # OSS
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/casdoor/oss)](https://goreportcard.com/report/github.com/casdoor/oss)
-[![Go](https://github.com/casdoor/oss/actions/workflows/ci.yml/badge.svg)](https://github.com/casdoor/oss/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/casdoor/oss.svg)](https://pkg.go.dev/github.com/casdoor/oss)
-![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/casdoor/oss)
+[![Go Report Card](https://goreportcard.com/badge/github.com/silverp/oss)](https://goreportcard.com/report/github.com/silverp/oss)
+[![Go](https://github.com/silverp/oss/actions/workflows/ci.yml/badge.svg)](https://github.com/silverp/oss/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/silverp/oss.svg)](https://pkg.go.dev/github.com/silverp/oss)
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/election/oss)
 
-Casdoor OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
+Election OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
 
-- [Local File System](https://github.com/casdoor/oss/tree/master/filesystem)
+- [Local File System](https://github.com/silverp/oss/tree/master/filesystem)
 - [MinIO (Open Source)](https://min.io)
 - [AWS S3](https://aws.amazon.com/s3)
 - [Azure Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs)
@@ -21,7 +21,7 @@ Casdoor OSS aims to provide a common interface to operate files with any kinds o
 ## Installation
 
 ```
-git clone https://github.com/casdoor/oss
+git clone https://github.com/silverp/oss
 ```
 
 ## Create Client

@@ -1,21 +1,21 @@
-package casdoor_test
+package election_test
 
 import (
 	"testing"
 
-	"github.com/casdoor/oss/casdoor"
-	"github.com/casdoor/oss/tests"
+	"github.com/silverp/oss/election"
+	"github.com/silverp/oss/tests"
 )
 
-var client *casdoor.Client
+var client *election.Client
 
 var (
-	TestCasdoorEndpoint     = "https://demo.casdoor.com"
-	TestClientId            = "294b09fbc17f95daf2fe"
-	TestClientSecret        = "dd8982f7046ccba1bbd7851d5c1ece4e52bf039d"
-	TestCasdoorOrganization = "casbin"
-	TestCasdoorApplication  = "app-vue-python-example"
-	TestCasdoorProvider     = "provider_storage_aliyun_oss"
+	TestElectionEndpoint     = "https://demo.election.com"
+	TestClientId             = "294b09fbc17f95daf2fe"
+	TestClientSecret         = "dd8982f7046ccba1bbd7851d5c1ece4e52bf039d"
+	TestElectionOrganization = "casbin"
+	TestElectionApplication  = "app-vue-python-example"
+	TestElectionProvider     = "provider_storage_aliyun_oss"
 )
 
 var TestJwtPublicKey = `-----BEGIN CERTIFICATE-----
@@ -49,16 +49,16 @@ nCCJHBcAyFnm1hdvdwEdH33jDBjNB6ciotJZrf/3VYaIWSalADosHAgMWfXuWP+h
 -----END CERTIFICATE-----`
 
 func init() {
-	config := &casdoor.Config{
+	config := &election.Config{
 		AccessID:         TestClientId,
 		AccessKey:        TestClientSecret,
-		Endpoint:         TestCasdoorEndpoint,
+		Endpoint:         TestElectionEndpoint,
 		Certificate:      TestJwtPublicKey,
-		ApplicationName:  TestCasdoorApplication,
-		OrganizationName: TestCasdoorOrganization,
-		Provider:         TestCasdoorProvider,
+		ApplicationName:  TestElectionApplication,
+		OrganizationName: TestElectionOrganization,
+		Provider:         TestElectionProvider,
 	}
-	client = casdoor.New(config)
+	client = election.New(config)
 }
 
 func TestAll(t *testing.T) {

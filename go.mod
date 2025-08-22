@@ -1,4 +1,4 @@
-module github.com/casdoor/oss
+module github.com/silverp/oss
 
 go 1.18
 
@@ -7,7 +7,7 @@ require (
 	github.com/Azure/azure-storage-blob-go v0.15.0
 	github.com/aliyun/aliyun-oss-go-sdk v2.2.2+incompatible
 	github.com/aws/aws-sdk-go v1.44.4
-	github.com/casdoor/casdoor-go-sdk v0.50.0
+	github.com/silverp/election-go-sdk v0.50.0
 	github.com/jinzhu/configor v1.2.1
 	github.com/qiniu/go-sdk/v7 v7.12.1
 	golang.org/x/oauth2 v0.13.0
@@ -47,4 +47,8 @@ require (
 	google.golang.org/grpc v1.59.0 // indirect
 	google.golang.org/protobuf v1.31.0 // indirect
 	gopkg.in/yaml.v2 v2.2.8 // indirect
+)
+
+replace (
+	github.com/silverp/election-go-sdk => ../election-go-sdk
 )

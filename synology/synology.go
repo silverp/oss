@@ -1,4 +1,4 @@
-// Copyright 2023 The Casdoor Authors. All Rights Reserved.
+// Copyright 2023 The Election Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,37 +19,38 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"io/ioutil"
 	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
-	"io/ioutil"
 
 	"mime/multipart"
-	"github.com/casdoor/oss"
+
+	"github.com/silverp/oss"
 )
 
 // Client Synology NAS storage
 type Client struct {
-	Config        *Config
-	SID       string
-	SynoToken string
-	AppAPIList map[string]map[string]interface{}
+	Config      *Config
+	SID         string
+	SynoToken   string
+	AppAPIList  map[string]map[string]interface{}
 	FullAPIList map[string]map[string]interface{}
 }
 
 // Config Synology NAS client config
 type Config struct {
-	Endpoint string
-	AccessID string
-	AccessKey string
+	Endpoint      string
+	AccessID      string
+	AccessKey     string
 	SessionExpire bool
-	Verify   bool
-	Debug   bool
-	OtpCode string
-	SharedFolder string
+	Verify        bool
+	Debug         bool
+	OtpCode       string
+	SharedFolder  string
 }
 
 func New(config *Config) *Client {
@@ -58,7 +59,6 @@ func New(config *Config) *Client {
 	client.GetAPIList("FileStation")
 	return client
 }
-
 
 // Get receive file with given path
 func (client Client) Get(path string) (file *os.File, err error) {
@@ -87,18 +87,17 @@ func (client Client) GetStream(path string) (io.ReadCloser, error) {
 	}
 	apiName := "SYNO.FileStation.Download"
 
-
 	params := url.Values{}
 	params.Set("api", apiName)
 	params.Set("version", "2")
 	params.Set("method", "download")
-	params.Set("path", sharedFolder + path)
+	params.Set("path", sharedFolder+path)
 	params.Set("mode", "download")
 	params.Set("SynoToken", client.SynoToken)
 	params.Set("_sid", client.SID)
 
 	url := baseURL + "?" + params.Encode()
-	
+
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return nil, err
@@ -124,7 +123,6 @@ func (client Client) GetStream(path string) (io.ReadCloser, error) {
 	return resp.Body, err
 }
 
-
 func (client *Client) GetAPIList(app string) error {
 	baseURL := client.Config.Endpoint + "/webapi/"
 	queryPath := "query.cgi?api=SYNO.API.Info"
@@ -132,7 +130,7 @@ func (client *Client) GetAPIList(app string) error {
 	params.Set("version", "1")
 	params.Set("method", "query")
 	params.Set("query", "all")
-	
+
 	response, err := http.Get(baseURL + queryPath + "&" + params.Encode())
 
 	if err != nil {
@@ -170,7 +168,6 @@ func (client *Client) GetAPIList(app string) error {
 
 	return nil
 }
-
 
 func (client *Client) Login(application string) error {
 	baseURL := client.Config.Endpoint + "/webapi/"
@@ -213,7 +210,7 @@ func (client *Client) Login(application string) error {
 			return err
 		}
 	}
-	
+
 	// Check DSM response for error:
 	errorCode := client.getErrorCode(sessionRequestJSON)
 
@@ -261,7 +258,6 @@ func (client *Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err 
 	params.Set("method", "upload")
 	params.Set("SynoToken", client.SynoToken)
 
-	
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
 
@@ -274,11 +270,11 @@ func (client *Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err 
 	// change windows path to linux path
 	dir = filepath.ToSlash(dir)
 
-	err = writer.WriteField("path", sharedFolder + dir)
+	err = writer.WriteField("path", sharedFolder+dir)
 	if err != nil {
 		return nil, err
 	}
-	
+
 	err = writer.WriteField("overwrite", "true")
 	if err != nil {
 		return nil, err
@@ -319,9 +315,9 @@ func (client *Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err 
 	req.Header.Set("Cookie", "stay_login=1; id="+client.SID)
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 	req.Header.Set("X-SYNO-TOKEN", client.SynoToken) // not necessary
-	
+
 	resp, err := http.DefaultClient.Do(req)
-	
+
 	if err != nil {
 		return nil, err
 	}
@@ -333,9 +329,9 @@ func (client *Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err 
 
 	now := time.Now()
 	return &oss.Object{
-		Path: urlPath,
-		Name: filepath.Base(urlPath),
-		LastModified: &now,
+		Path:             urlPath,
+		Name:             filepath.Base(urlPath),
+		LastModified:     &now,
 		StorageInterface: client,
 	}, nil
 
@@ -354,12 +350,12 @@ func (client Client) Delete(path string) error {
 	params.Set("api", apiName)
 	params.Set("version", "2")
 	params.Set("method", "start")
-	params.Set("path", sharedFolder + path)
+	params.Set("path", sharedFolder+path)
 	params.Set("SynoToken", client.SynoToken)
 	params.Set("_sid", client.SID)
 
 	req_url := baseURL + "?" + params.Encode()
-	
+
 	req, err := http.NewRequest("GET", req_url, nil)
 	if err != nil {
 		return err
@@ -404,12 +400,12 @@ func (client Client) List(path string) (objects []*oss.Object, err error) {
 	params.Set("api", apiName)
 	params.Set("version", "2")
 	params.Set("method", "list")
-	params.Set("folder_path", sharedFolder + "/" + path)
+	params.Set("folder_path", sharedFolder+"/"+path)
 	params.Set("SynoToken", client.SynoToken)
 	params.Set("_sid", client.SID)
 
 	req_url := baseURL + "?" + params.Encode()
-	
+
 	req, err := http.NewRequest("GET", req_url, nil)
 	if err != nil {
 		return nil, err
@@ -464,7 +460,6 @@ func (client Client) List(path string) (objects []*oss.Object, err error) {
 	return objects, err
 }
 
-
 // GetEndpoint get endpoint, FileSystem's endpoint is /
 func (client Client) GetEndpoint() string {
 	return client.Config.Endpoint
@@ -487,7 +482,7 @@ func (client Client) GetURL(path string) (get_url string, err error) {
 	params.Set("api", apiName)
 	params.Set("version", "2")
 	params.Set("method", "download")
-	params.Set("path", sharedFolder + path)
+	params.Set("path", sharedFolder+path)
 	params.Set("mode", "download")
 	params.Set("SynoToken", client.SynoToken)
 	params.Set("_sid", client.SID)
